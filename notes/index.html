@@ -107,5 +107,58 @@
     </section>
   </main>
   <footer class="lab-site-footer"><div class="lab-site-footer-inner"><span>Phasespace Design Lab · Learning by making.</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/notes/" aria-current="page">Newsletter</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a><a href="#lab-site-top">Back to top</a></nav></div></footer>
+<!-- PSCI referral pilot c001 -->
+<script>
+/* Phasespace Notes referral pilot: no cookies, no storage, no network calls. */
+(() => {
+  'use strict';
+  const values = new URLSearchParams(location.search).getAll('ref');
+  if (values.length !== 1 || values[0] !== 'c001') return;
+  const code = values[0];
+  const paths = new Set(['/notes/', '/notes/2026-12/']);
+  for (const a of document.querySelectorAll('a[href]')) {
+    try {
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (u.origin !== location.origin || !paths.has(u.pathname)) continue;
+      u.searchParams.set('ref', code);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    } catch (_) { /* Leave unrelated links untouched. */ }
+  }
+  const root = document.querySelector('.ml-embedded[data-form="Sqy1x4"]');
+  if (!root) return;
+  const name = 'fields[referral_code]';
+  const fieldSelector = 'input[name="fields[referral_code]"]';
+  const eligible = form => {
+    if (!(form instanceof HTMLFormElement) || !root.contains(form)) return false;
+    try {
+      const u = new URL(form.getAttribute('action') || '', location.href);
+      return u.protocol === 'https:' && ['dashboard.mailerlite.com','assets.mailerlite.com'].includes(u.hostname) && u.pathname === '/jsonp/2815101/forms/204796676700898514/subscribe' && form.querySelector('input[name="fields[email]"]');
+    } catch (_) { return false; }
+  };
+  function attach(form) {
+    if (!eligible(form)) return;
+    const existing = [...form.querySelectorAll(fieldSelector)];
+    if (existing.some(f => f.type !== 'hidden')) return; // Never change a visible field.
+    let field = existing[0];
+    if (!field) {
+      field = document.createElement('input');
+      field.type = 'hidden'; field.name = name; field.value = code;
+      form.appendChild(field);
+    } else if (field.value !== code) field.value = code;
+    for (const duplicate of existing.slice(1)) duplicate.remove();
+  }
+  const scan = () => root.querySelectorAll('form').forEach(attach);
+  new MutationObserver(scan).observe(root, {childList:true,subtree:true});
+  root.addEventListener('submit', e => attach(e.target), true);
+  root.addEventListener('formdata', e => {
+    if (eligible(e.target)) {
+      const f=e.target.querySelector(fieldSelector);
+      if (f && f.type === 'hidden') e.formData.set(name, code);
+    }
+  }, true);
+  scan();
+})();
+
+</script>
 </body>
 </html>
