@@ -432,7 +432,7 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
       </div>
       <div class="filter-bar" hidden>
         <div class="filters" role="group" aria-label="Filter projects by focus"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="Experiments" aria-pressed="false">Experiments</button><button type="button" data-filter="Learning" aria-pressed="false">Learning</button><button type="button" data-filter="Systems" aria-pressed="false">Systems</button></div>
-        <p class="result-count" role="status" aria-live="polite" aria-atomic="true">10 projects</p>
+        <p class="sr-only" id="project-filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all projects</p>
       </div>
       <div class="project-grid"><article class="project" id="project-bistable-pixels" data-category="Experiments" aria-labelledby="title-bistable-pixels">
   <div class="project-meta"><span>Experiments / Mechanical display concept</span><span class="project-number" aria-hidden="true">01</span></div>
@@ -508,6 +508,14 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   <p class="project-description">Collecting cases of economic arrangements that offer alternatives to familiar market institutions.</p><p class="project-letter"><a href="research-registries/">Research Registries ↗</a></p>
   <details><summary><span>Project note<span class="sr-only">: Alternative Economies</span></span><span class="expand-icon" aria-hidden="true">+</span></summary>
   <div class="project-details"><p class="project-question">What other ways have people found to organize economic life?</p><p class="project-note">The research examines cases and their conditions of operation, making it possible to compare arrangements without assuming that an example will transfer unchanged to another setting.</p></div></details>
+</article>
+<article class="project" id="project-collagen-glucose" data-category="Experiments" aria-labelledby="title-collagen-glucose">
+  <div class="project-meta"><span>Experiments / Molecular modelling</span><span class="project-number" aria-hidden="true">11</span></div>
+  <h3 id="title-collagen-glucose">Protecting collagen from sugar</h3>
+  <p class="project-description">Investigating whether collagen can be protected from sugar-derived crosslinks while preserving its molecular motion, hydration and mechanical properties.</p>
+  <p class="project-letter"><a href="research-letters/006-collagen-glucose/Collagen_glucose_v03_letter.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="Read Research Letter 006: Can We Protect Collagen from Sugar? (PDF)">Research Letter 006 <span aria-hidden="true">↗</span> <span class="letter-format">PDF</span></a> · <a href="research-letters/006-collagen-glucose/Collagen_glucose_v03_data.zip" type="application/zip">Supporting study records (ZIP)</a></p>
+  <details><summary><span>Project note<span class="sr-only">: Protecting collagen from sugar</span></span><span class="expand-icon" aria-hidden="true">+</span></summary>
+  <div class="project-details"><p class="project-question">How can we protect a molecular structure that moves without interfering with its useful interactions?</p><p class="project-note">In a reconstructed collagen model, a glucose-sized probe could reach four of 64 mapped lysines in the static structure. Sampling side-chain rotations identified 35 potentially accessible sites and 34 with a geometrically screened path to an accessible configuration. These are geometric results, not evidence of reaction rates in living tissue. The investigation explores selective protection and early glycation repair; neither has been demonstrated.</p></div></details>
 </article></div>
     </section>
     <section class="wrap section inventions-overview" id="inventions" aria-labelledby="inventions-title">
@@ -606,23 +614,20 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
   var bar = document.querySelector('.filter-bar');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
-  var count = document.querySelector('.result-count');
-  if (!bar || !count || !buttons.length || !projects.length) return;
+  var status = document.querySelector('#project-filter-status');
+  if (!bar || !status || !buttons.length || !projects.length) return;
   bar.hidden = false;
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       var selected = button.getAttribute('data-filter');
-      var visible = 0;
       projects.forEach(function (project) {
         var show = selected === 'all' || project.getAttribute('data-category') === selected;
         project.hidden = !show;
-        if (show) visible += 1;
       });
       buttons.forEach(function (other) {
         other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
       });
-      count.textContent = visible + (visible === 1 ? ' project' : ' projects') +
-        (selected === 'all' ? '' : ' · ' + selected);
+      status.textContent = selected === 'all' ? 'Showing all projects' : 'Showing ' + selected + ' projects';
     });
   });
 }());
