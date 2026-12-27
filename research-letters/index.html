@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Research Letters | Phasespace Design Lab</title>
+<meta name="description" content="Interim reports from the lab’s current investigations, with research questions, findings and supporting evidence where available.">
+<link rel="canonical" href="https://phasespacedesignlab.org/research-letters/">
+<style>
+:root { --paper:#fff; --ink:#171717; --muted:#606060; --line:#dcdcdc; --soft:#f5f5f3; --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+* { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 var(--sans); }
+a { color:inherit; text-underline-offset:4px; } a:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+.wrap { width:min(960px,calc(100% - 64px));margin-inline:auto; }
+.site-header { border-bottom:1px solid var(--line); }
+.head { min-height:92px;display:flex;justify-content:space-between;align-items:center;gap:24px; }
+.brand { font-family:var(--serif);font-size:21px;line-height:1.25;text-decoration:none; }
+nav { display:flex;gap:25px;flex-wrap:wrap; } nav a { font-size:13px;text-decoration:none; } nav a:hover{ text-decoration:underline; }
+main { padding-block:64px 100px; }
+.kicker,.micro { text-transform:uppercase;letter-spacing:.15em;font-size:11px;color:var(--muted); }
+.kicker { margin:0 0 25px; }
+h1,h2 { font-family:var(--serif);font-weight:400;letter-spacing:-.035em; }
+h1 { font-size:clamp(44px,6vw,70px);line-height:1.1;margin:0 0 24px; }
+h2 { font-size:clamp(29px,3vw,38px);margin:0 0 24px; }
+.authorline { margin:0 0 12px; font-size:18px; }
+.note { color:var(--muted);font-size:13px;line-height:1.75;max-width:760px; }
+.meta { border-block:1px solid var(--line);padding:18px 0;display:flex;gap:15px 28px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:30px 0 43px; }
+.abstract { max-width:770px; } .abstract p { margin:0 0 22px;line-height:1.85; }
+.keywords {font-size:13px;color:var(--muted);line-height:1.75;max-width:760px;margin-top:30px;}
+.action {display:inline-flex;gap:42px;align-items:center;padding:13px 19px;background:var(--ink);color:#fff;text-decoration:none;margin:12px 0 24px;}
+.action:hover{background:#404040;}
+.paper-list {border-top:1px solid var(--line);max-width:890px;margin-top:38px;}
+.paper {padding:26px 0;border-bottom:1px solid var(--line);}
+.paper h2{font-size:30px;margin:7px 0 12px;}.paper p{margin:0 0 8px;max-width:770px;}
+.subjects {margin:30px 0;color:var(--muted);font-size:14px;}
+footer {border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:12px;}
+@media(max-width:700px){.wrap{width:calc(100% - 40px)}.head{min-height:100px;align-items:flex-start;padding-block:20px;flex-direction:column;gap:12px}main{padding-block:43px 66px;}nav{gap:14px}h1{font-size:45px}.authorline{font-size:16px}}
+
+.category-nav{display:flex;flex-wrap:wrap;gap:10px;margin:27px 0 41px}
+.category-nav a{border:1px solid var(--line);padding:10px 18px;text-decoration:none;font-size:13px}
+.category-nav a:hover{background:var(--soft)}
+.research-category{scroll-margin-top:25px;margin-top:40px}
+.research-category>h2{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:0}
+.pending-category{padding:30px 0 9px;max-width:830px}
+.pending-category p{font-size:14px;color:var(--muted);line-height:1.8}
+</style>
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<link rel="icon" type="image/svg+xml" href="/assets/lab-icon-06.svg"><style>.lab-site-header .lab-site-brand img{display:block;width:clamp(270px,30vw,324px);height:auto;max-width:none}.lab-site-header .lab-site-brand{line-height:0}
+@media(max-width:850px){.lab-site-header .lab-site-brand{top:34px;transform:translateY(-50%)}.lab-site-header .lab-site-brand img{width:min(320px,calc(100vw - 128px))}}</style><meta property="og:type" content="website">
+<meta property="og:site_name" content="Phasespace Design Lab">
+<meta property="og:title" content="Research Letters | Phasespace Design Lab">
+<meta property="og:description" content="Interim reports from the lab’s current investigations, with research questions, findings and supporting evidence where available.">
+<meta property="og:url" content="https://phasespacedesignlab.org/research-letters/">
+<meta property="og:image" content="https://phasespacedesignlab.org/assets/share/laboratory.png">
+<meta property="og:image:alt" content="Phasespace Design Lab — Learning by making.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research Letters | Phasespace Design Lab">
+<meta name="twitter:description" content="Interim reports from the lab’s current investigations, with research questions, findings and supporting evidence where available.">
+<meta name="twitter:image" content="https://phasespacedesignlab.org/assets/share/laboratory.png">
+<meta name="twitter:image:alt" content="Phasespace Design Lab — Learning by making.">
+<style>.paper h2{line-height:1.2}.letter-links{padding-top:6px;font-size:14px}.paper{scroll-margin-top:1.5rem}.paper-list{margin-top:32px}.paper h2 a{text-decoration-thickness:1px}.paper .micro{margin-bottom:9px}.intro{max-width:770px;font-size:19px;line-height:1.7}@media(max-width:700px){.paper h2{font-size:28px}.intro{font-size:18px}}</style>
+</head><body>
+<header class="lab-site-header" id="lab-site-top">
+  <div class="lab-site-bar">
+    <a class="lab-site-brand" href="/" aria-label="Phasespace Design Lab home"><img src="/assets/lab-wordmark-06.svg" alt="Phasespace Design Lab" width="396" height="48"></a>
+    <nav class="lab-site-desktop" aria-label="Main navigation">
+      <div class="lab-site-row"><a href="/#work">Work</a><a href="/preprints/">Preprints</a><a href="/research-registries/">Registries</a><a href="/software/">Software</a><a href="/books/">Books</a><a href="/#courses">Courses</a><a href="/notes/">Newsletter</a></div>
+      <div class="lab-site-row"><a href="/inventions/">Inventions</a><a href="/#approach">Approach</a><a href="/#people">People</a><a href="/#contact">Contact</a></div>
+    </nav>
+    <details class="lab-site-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main navigation"><a href="/">Home</a><a href="/#work">Work</a><a href="/preprints/">Preprints</a><a href="/research-registries/">Registries</a><a href="/software/">Software</a><a href="/books/">Books</a><a href="/#courses">Courses</a><a href="/notes/">Newsletter</a><a href="/inventions/">Inventions</a><a href="/#approach">Approach</a><a href="/#people">People</a><a href="/#contact">Contact</a></nav>
+    </details>
+  </div>
+</header>
+<main class="wrap">
+<p class="kicker">Phasespace Design Lab / Research</p>
+<h1>Research letters.</h1>
+<p class="intro">Short reports from investigations underway in the lab. Each letter tells the story of a research question, what we have learned so far, and what remains to be explored.</p>
+<section aria-label="Research letters, newest first" class="paper-list">
+<article class="paper" id="letter-007">
+  <p class="micro">Research letter 007 · 27 December 2026</p>
+  <h2><a href="/research-letters/007-cell-rejuvenation/Cell_Rejuvenation_v01_letter.pdf" type="application/pdf">When Is a Cell Really Rejuvenated?</a></h2>
+  <p>What can a healthy-looking cell conceal? A donor-level secondary analysis of neuronal respiratory capacity and selected studies of repair, readiness and cellular memory inform a proposed framework for evaluating rejuvenation. Research in progress.</p>
+  <p class="letter-links"><a href="/research-letters/007-cell-rejuvenation/Cell_Rejuvenation_v01_letter.pdf" type="application/pdf">PDF</a> · <a href="/research-letters/007-cell-rejuvenation/Research_Letter_007_supporting_records.zip" type="application/zip">Supporting evidence (ZIP)</a> · <a href="/#project-cell-rejuvenation">Investigation</a></p>
+</article>
+<article class="paper" id="letter-006">
+  <p class="micro">Research letter 006 · 9 December 2026</p>
+  <h2><a href="/research-letters/006-collagen-glucose/Collagen_glucose_v03_letter.pdf" type="application/pdf">Can We Protect Collagen from Sugar?</a></h2>
+  <p>In a computational collagen model, side-chain movement made many more lysines accessible to a glucose-sized probe than in the static structure. Protective or repair mechanisms remain exploratory.</p>
+  <p class="letter-links"><a href="/research-letters/006-collagen-glucose/Collagen_glucose_v03_letter.pdf" type="application/pdf">PDF</a> · <a href="/research-letters/006-collagen-glucose/Collagen_glucose_v03_data.zip" type="application/zip">Supporting evidence (ZIP)</a> · <a href="/#project-collagen-glucose">Investigation</a></p>
+</article>
+<article class="paper" id="letter-005">
+  <p class="micro">Research letter 005 · 30 November 2026</p>
+  <h2><a href="/research-letters/005-gigantic-popcorn/Gigantic_Popcorn_Interim_Research_Letter_20261130.pdf" type="application/pdf">Can We Teach Popcorn How to Unfold?</a></h2>
+  <p>Mechanical calculations and evidence on kernel structure shift attention from expansion volume to the shape and opening sequence of an intact flake.</p>
+  <p class="letter-links"><a href="/research-letters/005-gigantic-popcorn/Gigantic_Popcorn_Interim_Research_Letter_20261130.pdf" type="application/pdf">PDF</a> · <a href="/#project-gigantic-popcorn">Investigation</a></p>
+</article>
+<article class="paper" id="letter-004">
+  <p class="micro">Research letter 004 · 27 November 2026</p>
+  <h2><a href="/research-letters/004-dandelions-food-crop/Dandelions_Interim_Research_Letter_20261125.pdf" type="application/pdf">Can We Grow Dandelions the Size of Rhubarb as a Food Crop?</a></h2>
+  <p>Models of root inulin accumulation fell short of published measurements, suggesting the importance of developmental timing and measurements during growth.</p>
+  <p class="letter-links"><a href="/research-letters/004-dandelions-food-crop/Dandelions_Interim_Research_Letter_20261125.pdf" type="application/pdf">PDF</a> · <a href="/research-letters/004-dandelions-food-crop/Dandelions_Interim_Research_Letter_20261125.html">Read online</a> · <a href="/research-letters/004-dandelions-food-crop/Dandelions_Interim_Evidence_20261125.zip" type="application/zip">Supporting evidence (ZIP)</a> · <a href="/#project-dandelions-food-crop">Investigation</a></p>
+</article>
+<article class="paper" id="letter-003">
+  <p class="micro">Research letter 003 · 9 November 2026</p>
+  <h2><a href="/research-letters/003-caragana-perennial-protein.pdf" type="application/pdf">Can We Turn a Shrub into a Perennial Protein Crop?</a></h2>
+  <p>Studies of seed chemistry, genomes and pod shattering reveal that larger pods alone need not yield more recoverable protein.</p>
+  <p class="letter-links"><a href="/research-letters/003-caragana-perennial-protein.pdf" type="application/pdf">PDF</a> · <a href="/#project-perennial-protein-shrubs">Investigation</a></p>
+</article>
+<article class="paper" id="letter-002">
+  <p class="micro">Research letter 002 · 9 November 2026</p>
+  <h2><a href="/research-letters/002-lung-congestion.pdf" type="application/pdf">Can We Keep the Lung Working as It Fills with Fluid?</a></h2>
+  <p>Capillary models and published surfactant trajectories redirected the inquiry toward the thickness, pressure and clearance of excess lung fluid. No treatment has been established.</p>
+  <p class="letter-links"><a href="/research-letters/002-lung-congestion.pdf" type="application/pdf">PDF</a> · <a href="/#project-lung-congestion">Investigation</a></p>
+</article>
+<article class="paper" id="letter-001">
+  <p class="micro">Research letter 001 · 14 October 2026</p>
+  <h2><a href="/research-letters/001-potato-protein.pdf" type="application/pdf">Can We Increase Potato Protein Without Losing the Potato?</a></h2>
+  <p>Reported differences in potato protein across existing varieties offer a way to investigate how nitrogen acquisition, allocation and conversion might improve the crop.</p>
+  <p class="letter-links"><a href="/research-letters/001-potato-protein.pdf" type="application/pdf">PDF</a> · <a href="/#project-potato-partnerships">Investigation</a></p>
+</article>
+</section>
+<p class="note" style="margin-top:28px">For longer research papers, see our <a href="/preprints/">preprints</a>. For news from across the lab, see <a href="/notes/">Phasespace Notes</a>.</p>
+</main><footer class="lab-site-footer"><div class="lab-site-footer-inner"><span>Phasespace Design Lab · Learning by making.</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/notes/">Newsletter</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a><a href="#lab-site-top">Back to top</a></nav></div></footer>
+</body></html>
