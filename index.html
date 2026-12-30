@@ -280,6 +280,11 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
 .lab-directory .directory-links a:hover, .work-related a:hover { text-decoration-thickness: 2px; }
 .work-related { margin: -16px 0 24px; font-size: 14px; }
 .books-overview { border-top: 1px solid var(--line); }
+/* Align the book catalogue links with the category grid at every breakpoint. */
+.books-overview .invention-overview-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 24px; }
+.books-overview .invention-overview-links a { justify-self:start; min-width:0; overflow-wrap:break-word; }
+@media(max-width:760px){ .books-overview .invention-overview-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;} }
+@media(max-width:360px){ .books-overview .invention-overview-links{grid-template-columns:1fr;} }
 .courses { border-top: 1px solid var(--line); }
 .course-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .course-list article { border-top: 1px solid var(--line); padding-top: 18px; }
