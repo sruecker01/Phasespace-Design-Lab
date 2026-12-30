@@ -384,6 +384,10 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
 @media screen { .hero { padding-bottom: 30px; } .hero-intro { margin-bottom: 0; } }
 @media screen and (max-width: 700px) { .hero { padding-bottom: 22px; } }
 .inline-directory a:hover { text-decoration-thickness: 2px; }
+.hero-subscribe { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; box-sizing: border-box; margin-top: 16px; padding: 8px 14px; background: var(--ink); color: white; border: 1px solid var(--ink); font-size: 14px; font-weight: 600; line-height: 1.45; text-decoration: none; }
+.hero-subscribe:hover { background: white; color: var(--ink); text-decoration: underline; }
+@media (max-width: 700px) { .hero-subscribe { margin-top: 12px; } }
+@media print { .hero-subscribe { display: none; } }
 </style>
 <link rel="canonical" href="https://phasespacedesignlab.org/"><link rel="icon" type="image/svg+xml" href="/assets/lab-icon-06.svg"><style>.site-header .header-inner{min-height:106px;gap:clamp(32px,4vw,60px)}.site-header .brand-logo{width:clamp(268px,26vw,336px);height:auto}.site-header .header-nav{column-gap:16px;row-gap:0;max-width:none}.header-nav a{white-space:nowrap}
 @media(min-width:851px) and (max-width:1250px){.site-header .header-nav{max-width:490px;column-gap:18px}}
@@ -419,6 +423,7 @@ details[open] > summary .expand-icon { transform: rotate(45deg); }
       </div>
       <div class="hero-description">
         <p class="hero-intro">We design tools, methods, and environments that improve human inquiry, knowledge production, and action.</p>
+        <a class="hero-subscribe" href="/notes/#subscribe-title">Subscribe to Phasespace Notes</a>
       </div>
     </section>
     <nav class="wrap lab-directory inline-directory" id="lab-directory" aria-label="Lab directory">
